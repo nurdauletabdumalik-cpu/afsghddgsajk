@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Interactive card details form</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Space Grotesk", "ui-sans-serif", "system-ui"] },
+          colors: {
+            deepPurple: "hsl(278 68% 11%)",
+            lightGray: "hsl(270 3% 87%)",
+            grayish: "hsl(212 12% 71%)",
+            errorRed: "hsl(0 100% 66%)",
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body>
+  <main class="min-h-screen font-sans text-deepPurple">
+    <div class="min-h-screen lg:grid lg:grid-cols-[38%_62%]">
+      <section class="relative bg-[url('./images/bg-main-mobile.png')] bg-cover bg-no-repeat lg:bg-[url('./images/bg-main-desktop.png')]">
+        <div class="mx-auto max-w-md px-6 pt-8 pb-24 lg:max-w-none lg:px-0 lg:pt-0 lg:pb-0">
+          <div class="relative h-[250px] lg:h-screen">
+            <div class="absolute right-0 top-0 lg:left-[55%] lg:top-1/2 lg:-translate-y-1/2">
+              <div class="relative w-[286px] lg:w-[447px]">
+                <img class="w-full" src="./images/bg-card-back.png" alt="">
+                <div class="absolute right-8 top-[111px] text-white text-[9px] tracking-[0.15em] lg:right-14 lg:top-[172px] lg:text-[12px]" id="cardCvc">
+                  000
+                </div>
+              </div>
+            </div>
+
+            <div class="absolute left-0 top-[92px] lg:left-[35%] lg:top-1/2 lg:-translate-y-[140%]">
+              <div class="relative w-[286px] lg:w-[447px]">
+                <img class="w-full" src="./images/bg-card-front.png" alt="">
+
+                <img class="absolute left-5 top-5 w-14 lg:left-8 lg:top-7 lg:w-[84px]" src="./images/card-logo.svg" alt="">
+
+                <div class="absolute left-5 right-5 bottom-7 lg:left-8 lg:right-8 lg:bottom-9">
+                  <div class="text-white tracking-[0.12em] text-[18px] lg:text-[28px]" id="cardNumber">
+                    0000 0000 0000 0000
+                  </div>
+                  <div class="mt-4 flex items-center justify-between text-white text-[9px] tracking-[0.14em] uppercase lg:mt-6 lg:text-[12px]">
+                    <div class="max-w-[70%] overflow-hidden text-ellipsis whitespace-nowrap" id="cardName">
+                      Jane Appleseed
+                    </div>
+                    <div id="cardExp">
+                      00/00
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-6 pb-10 lg:flex lg:items-center lg:justify-center lg:px-10">
+        <div class="mx-auto w-full max-w-md lg:mx-0">
+          <form id="cardForm" class="mt-4 space-y-5 lg:mt-0">
+            <div>
+              <label class="block text-[12px] tracking-[0.14em] uppercase" for="nameInput">Cardholder Name</label>
+              <input id="nameInput" name="name" type="text" inputmode="text" autocomplete="cc-name" placeholder="e.g. Jane Appleseed"
+                class="mt-2 w-full rounded-lg border border-lightGray px-4 py-3 text-[18px] placeholder:text-grayish focus:border-deepPurple focus:outline-none" />
+              <p class="mt-2 hidden text-[12px] text-errorRed" id="nameError"></p>
+            </div>
+
+            <div>
+              <label class="block text-[12px] tracking-[0.14em] uppercase" for="numberInput">Card Number</label>
+              <input id="numberInput" name="number" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="e.g. 1234 5678 9123 0000"
+                class="mt-2 w-full rounded-lg border border-lightGray px-4 py-3 text-[18px] placeholder:text-grayish focus:border-deepPurple focus:outline-none" />
+              <p class="mt-2 hidden text-[12px] text-errorRed" id="numberError"></p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[12px] tracking-[0.14em] uppercase">Exp. Date (MM/YY)</label>
+                <div class="mt-2 grid grid-cols-2 gap-3">
+                  <div>
+                    <input id="mmInput" name="mm" type="text" inputmode="numeric" autocomplete="cc-exp-month" placeholder="MM" maxlength="2"
+                      class="w-full rounded-lg border border-lightGray px-4 py-3 text-[18px] placeholder:text-grayish focus:border-deepPurple focus:outline-none" />
+                  </div>
+                  <div>
+                    <input id="yyInput" name="yy" type="text" inputmode="numeric" autocomplete="cc-exp-year" placeholder="YY" maxlength="2"
+                      class="w-full rounded-lg border border-lightGray px-4 py-3 text-[18px] placeholder:text-grayish focus:border-deepPurple focus:outline-none" />
+                  </div>
+                </div>
+                <p class="mt-2 hidden text-[12px] text-errorRed" id="expError"></p>
+              </div>
+
+              <div>
+                <label class="block text-[12px] tracking-[0.14em] uppercase" for="cvcInput">CVC</label>
+                <input id="cvcInput" name="cvc" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="e.g. 123" maxlength="3"
+                  class="mt-2 w-full rounded-lg border border-lightGray px-4 py-3 text-[18px] placeholder:text-grayish focus:border-deepPurple focus:outline-none" />
+                <p class="mt-2 hidden text-[12px] text-errorRed" id="cvcError"></p>
+              </div>
+            </div>
+
+            <button type="submit" class="mt-2 w-full rounded-lg bg-deepPurple py-4 text-[18px] text-white hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-deepPurple focus:ring-offset-2">
+              Confirm
+            </button>
+          </form>
+
+          <div id="doneState" class="mt-4 hidden text-center lg:mt-0">
+            <img class="mx-auto w-20" src="./images/icon-complete.svg" alt="">
+            <h2 class="mt-8 text-[28px] tracking-[0.12em] uppercase">Thank you!</h2>
+            <p class="mt-3 text-grayish">We've added your card details</p>
+            <button id="continueBtn" class="mt-10 w-full rounded-lg bg-deepPurple py-4 text-[18px] text-white hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-deepPurple focus:ring-offset-2">
+              Continue
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="px-6 py-6 text-center text-[11px] text-grayish">
+      Challenge by <a class="text-deepPurple underline" href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a class="text-deepPurple underline" href="#">Your Name Here</a>.
+    </footer>
+  </main>
+
+  <script>
+    var form = document.getElementById("cardForm");
+    var done = document.getElementById("doneState");
+    var continueBtn = document.getElementById("continueBtn");
+
+    var nameInput = document.getElementById("nameInput");
+    var numberInput = document.getElementById("numberInput");
+    var mmInput = document.getElementById("mmInput");
+    var yyInput = document.getElementById("yyInput");
+    var cvcInput = document.getElementById("cvcInput");
+
+    var nameError = document.getElementById("nameError");
+    var numberError = document.getElementById("numberError");
+    var expError = document.getElementById("expError");
+    var cvcError = document.getElementById("cvcError");
+
+    var cardName = document.getElementById("cardName");
+    var cardNumber = document.getElementById("cardNumber");
+    var cardExp = document.getElementById("cardExp");
+    var cardCvc = document.getElementById("cardCvc");
+
+    function onlyDigits(s) {
+      return (s || "").replace(/\D/g, "");
+    }
+
+    function pad2(s) {
+      s = (s || "").trim();
+      if (s.length === 0) return "00";
+      if (s.length === 1) return "0" + s;
+      return s.slice(0, 2);
+    }
+
+    function formatCardNumber(digits) {
+      digits = (digits || "").slice(0, 16);
+      var out = "";
+      for (var i = 0; i < digits.length; i++) {
+        if (i > 0 && i % 4 === 0) out += " ";
+        out += digits[i];
+      }
+      return out;
+    }
+
+    function setError(el, msg) {
+      if (!msg) {
+        el.textContent = "";
+        el.classList.add("hidden");
+      } else {
+        el.textContent = msg;
+        el.classList.remove("hidden");
+      }
+    }
+
+    function setBorder(input, ok) {
+      if (ok) {
+        input.classList.remove("border-errorRed");
+        input.classList.add("border-lightGray");
+      } else {
+        input.classList.remove("border-lightGray");
+        input.classList.add("border-errorRed");
+      }
+    }
+
+    function updatePreview() {
+      var n = (nameInput.value || "").trim();
+      cardName.textContent = n ? n : "Jane Appleseed";
+
+      var numDigits = onlyDigits(numberInput.value);
+      cardNumber.textContent = numDigits ? formatCardNumber(numDigits) : "0000 0000 0000 0000";
+
+      var mm = onlyDigits(mmInput.value).slice(0, 2);
+      var yy = onlyDigits(yyInput.value).slice(0, 2);
+      cardExp.textContent = (mm ? pad2(mm) : "00") + "/" + (yy ? pad2(yy) : "00");
+
+      var c = onlyDigits(cvcInput.value).slice(0, 3);
+      cardCvc.textContent = c ? c : "000";
+    }
+
+    nameInput.addEventListener("input", function () {
+      updatePreview();
+      setError(nameError, "");
+      setBorder(nameInput, true);
+    });
+
+    numberInput.addEventListener("input", function () {
+      var digits = onlyDigits(numberInput.value);
+      numberInput.value = formatCardNumber(digits);
+      updatePreview();
+      setError(numberError, "");
+      setBorder(numberInput, true);
+    });
+
+    mmInput.addEventListener("input", function () {
+      mmInput.value = onlyDigits(mmInput.value).slice(0, 2);
+      updatePreview();
+      setError(expError, "");
+      setBorder(mmInput, true);
+      setBorder(yyInput, true);
+    });
+
+    yyInput.addEventListener("input", function () {
+      yyInput.value = onlyDigits(yyInput.value).slice(0, 2);
+      updatePreview();
+      setError(expError, "");
+      setBorder(mmInput, true);
+      setBorder(yyInput, true);
+    });
+
+    cvcInput.addEventListener("input", function () {
+      cvcInput.value = onlyDigits(cvcInput.value).slice(0, 3);
+      updatePreview();
+      setError(cvcError, "");
+      setBorder(cvcInput, true);
+    });
+
+    function validate() {
+      var ok = true;
+
+      var n = (nameInput.value || "").trim();
+      if (!n) {
+        ok = false;
+        setError(nameError, "Can't be blank");
+        setBorder(nameInput, false);
+      } else {
+        setError(nameError, "");
+        setBorder(nameInput, true);
+      }
+
+      var digits = onlyDigits(numberInput.value);
+      if (!digits) {
+        ok = false;
+        setError(numberError, "Can't be blank");
+        setBorder(numberInput, false);
+      } else if (digits.length !== 16) {
+        ok = false;
+        setError(numberError, "Wrong format, numbers only");
+        setBorder(numberInput, false);
+      } else {
+        setError(numberError, "");
+        setBorder(numberInput, true);
+      }
+
+      var mm = onlyDigits(mmInput.value);
+      var yy = onlyDigits(yyInput.value);
+      if (!mm || !yy) {
+        ok = false;
+        setError(expError, "Can't be blank");
+        setBorder(mmInput, false);
+        setBorder(yyInput, false);
+      } else {
+        var mmNum = parseInt(mm, 10);
+        if (!mmNum || mmNum < 1 || mmNum > 12 || mm.length !== 2 || yy.length !== 2) {
+          ok = false;
+          setError(expError, "Wrong format");
+          setBorder(mmInput, false);
+          setBorder(yyInput, false);
+        } else {
+          setError(expError, "");
+          setBorder(mmInput, true);
+          setBorder(yyInput, true);
+        }
+      }
+
+      var c = onlyDigits(cvcInput.value);
+      if (!c) {
+        ok = false;
+        setError(cvcError, "Can't be blank");
+        setBorder(cvcInput, false);
+      } else if (c.length !== 3) {
+        ok = false;
+        setError(cvcError, "Wrong format");
+        setBorder(cvcInput, false);
+      } else {
+        setError(cvcError, "");
+        setBorder(cvcInput, true);
+      }
+
+      return ok;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!validate()) return;
+      form.classList.add("hidden");
+      done.classList.remove("hidden");
+    });
+
+    continueBtn.addEventListener("click", function () {
+      form.reset();
+      updatePreview();
+      setError(nameError, "");
+      setError(numberError, "");
+      setError(expError, "");
+      setError(cvcError, "");
+      setBorder(nameInput, true);
+      setBorder(numberInput, true);
+      setBorder(mmInput, true);
+      setBorder(yyInput, true);
+      setBorder(cvcInput, true);
+      done.classList.add("hidden");
+      form.classList.remove("hidden");
+      nameInput.focus();
+    });
+
+    updatePreview();
+  </script>
+</body>
+</html>
